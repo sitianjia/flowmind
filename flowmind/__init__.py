@@ -8,3 +8,5 @@ from .registry import Step, register, build
 
 __all__ = ["Flow", "load_flow", "Runtime", "State",
            "Step", "register", "build"]
+
+from . import steps_builtin  # noqa: E402,F401  — register built-ins
