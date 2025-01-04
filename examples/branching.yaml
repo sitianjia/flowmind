@@ -1,0 +1,30 @@
+name: branching_demo
+entry: setup
+
+nodes:
+  - id: setup
+    step: set
+    args:
+      score: 75
+    next: classify
+
+  - id: high_path
+    step: print
+    args: { msg: "score >= 80, going high" }
+
+  - id: mid_path
+    step: print
+    args: { msg: "50 <= score < 80, going mid" }
+
+  - id: low_path
+    step: print
+    args: { msg: "score < 50, going low" }
+
+branches:
+  - id: classify
+    cases:
+      - when: "score >= 80"
+        next: high_path
+      - when: "score >= 50"
+        next: mid_path
+    default: low_path

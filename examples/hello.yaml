@@ -1,0 +1,26 @@
+name: hello
+entry: greet
+
+nodes:
+  - id: greet
+    step: set
+    args:
+      greeting: "hello"
+      who: "world"
+    next: speak
+
+  - id: speak
+    step: print
+    args:
+      msg: "{{ greeting }}, {{ who }}!"
+    next: count
+
+  - id: count
+    step: python
+    args:
+      expr: "len(state['greeting']) + len(state['who'])"
+      store_as: total_chars
+    next: done
+
+  - id: done
+    step: noop
