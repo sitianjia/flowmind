@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flowmind"
+version = "0.1.0"
+description = "Declarative agent flows in YAML with checkpointing"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Ma Xiaoming" }]
+dependencies = ["pyyaml", "pydantic>=2.0", "jinja2"]
+
+[project.scripts]
+flowmind = "flowmind.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["flowmind*"]
