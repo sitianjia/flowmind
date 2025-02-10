@@ -84,7 +84,12 @@ class Runtime:
                 continue
 
             args = _render_args(node.args, self.state)
-            step = build(node.step, **args)
+            try:
+                step = build(node.step, **args)
+            except KeyError as e:
+                raise KeyError(
+                    f"node '{node_id}' references unknown step type: {e}"
+                ) from None
 
             t0 = time.perf_counter()
             try:
