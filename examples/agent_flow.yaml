@@ -1,0 +1,39 @@
+# Sketch: planner -> executor loop. Tools elided; bring your own steps.
+name: agent_skeleton
+entry: plan
+
+nodes:
+  - id: plan
+    step: set
+    args:
+      plan: ["search_docs", "summarize"]
+      step_idx: 0
+    next: should_continue
+
+  - id: should_continue
+    step: noop
+    next: route
+
+  - id: do_step
+    step: print
+    args:
+      msg: "executing step {{ step_idx }} of {{ plan | length }}"
+    next: advance
+
+  - id: advance
+    step: python
+    args:
+      expr: "state['step_idx'] + 1"
+      store_as: step_idx
+    next: should_continue
+
+  - id: done
+    step: print
+    args: { msg: "done — final state below" }
+
+branches:
+  - id: route
+    cases:
+      - when: "step_idx < plan | length"
+        next: do_step
+    default: done
