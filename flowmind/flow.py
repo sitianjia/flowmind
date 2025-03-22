@@ -76,5 +76,6 @@ def load_flow(path: str | Path) -> Flow:
         branches[b["id"]] = Branch(id=b["id"], cases=cases,
                                    default=b.get("default"))
 
-    return Flow(name=name, entry=entry, nodes=nodes,
+    flow = Flow(name=name, entry=entry, nodes=nodes,
                 branches=branches, meta=raw.get("meta", {}))
+    return flow

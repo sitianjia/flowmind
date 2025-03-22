@@ -10,3 +10,4 @@ __all__ = ["Flow", "load_flow", "Runtime", "State",
            "Step", "register", "build"]
 
 from . import steps_builtin  # noqa: E402,F401  — register built-ins
+from .validate import validate, validate_strict, FlowValidationError  # noqa: E402
