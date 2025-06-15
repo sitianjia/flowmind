@@ -24,14 +24,16 @@ def _truthy_expr(expr: str | None, state: State) -> bool:
 
 
 def _render_args(args: dict[str, Any], state: State) -> dict[str, Any]:
-    """Jinja-render string values in args against the state."""
-    out: dict[str, Any] = {}
-    for k, v in args.items():
+    """Jinja-render string values in args (recursively for nested dicts/lists)."""
+    def _walk(v: Any) -> Any:
         if isinstance(v, str) and "{{" in v:
-            out[k] = _env.from_string(v).render(**state.as_dict())
-        else:
-            out[k] = v
-    return out
+            return _env.from_string(v).render(**state.as_dict())
+        if isinstance(v, dict):
+            return {k: _walk(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [_walk(x) for x in v]
+        return v
+    return {k: _walk(v) for k, v in args.items()}
 
 
 class Runtime:
