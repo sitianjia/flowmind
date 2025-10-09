@@ -22,6 +22,9 @@ def main() -> None:
     run.add_argument("--checkpoint-dir", default=None)
     run.add_argument("--max-steps", type=int, default=100)
 
+    vz = sub.add_parser("mermaid", help="emit mermaid graph for a flow")
+    vz.add_argument("flow")
+
     res = sub.add_parser("resume", help="resume a flow from checkpoint")
     res.add_argument("flow")
     res.add_argument("--state", required=True, help="path to state.json")
@@ -34,6 +37,11 @@ def main() -> None:
         sys.exit(2)
 
     flow = load_flow(args.flow)
+
+    if args.cmd == "mermaid":
+        from .viz import to_mermaid
+        print(to_mermaid(flow))
+        return
 
     if args.cmd == "run":
         initial = json.loads(args.initial) if args.initial else None
