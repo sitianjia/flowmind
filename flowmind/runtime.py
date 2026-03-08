@@ -114,6 +114,7 @@ class Runtime:
             self.state.append_history({
                 "node": node_id, "kind": "ran", "step": node.step,
                 "elapsed_ms": elapsed,
+                "outputs": list(out.keys()) if out else [],
             })
             self._checkpoint(node_id)
             steps += 1
